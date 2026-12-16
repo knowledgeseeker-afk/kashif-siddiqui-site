@@ -1,0 +1,20 @@
+{
+  "name": "kashif-siddiqui-seo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static portfolio site for Kashif Siddiqui, SEO consultant.",
+  "type": "module",
+  "scripts": {
+    "build:js": "esbuild src/profile-card.jsx --outfile=assets/profile-card.js --jsx=transform --jsx-factory=React.createElement --jsx-fragment=React.Fragment --minify --target=es2019 --format=iife && esbuild src/split-flap-text.jsx --outfile=assets/split-flap-text.js --jsx=transform --jsx-factory=React.createElement --jsx-fragment=React.Fragment --minify --target=es2019 --format=iife && esbuild src/blur-text-mount.jsx --bundle --outfile=assets/blur-text-mount.js --jsx=automatic --minify --target=es2019 --format=iife",
+    "build": "npm run build:js && node build.mjs",
+    "start": "node server.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.21.5"
+  },
+  "dependencies": {
+    "motion": "^12.23.12",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}
